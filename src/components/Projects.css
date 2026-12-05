@@ -1,0 +1,140 @@
+.section-intro {
+  margin-bottom: 40px;
+}
+
+.project-list {
+  display: grid;
+  gap: 22px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 92, 72, 0.28);
+}
+
+.project-media {
+  min-height: 260px;
+  background: #ebe5dc;
+}
+
+.project-media--phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 28px 20px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(196, 108, 88, 0.12), transparent 55%),
+    #ebe5dc;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-placeholder {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 260px;
+  background:
+    linear-gradient(135deg, rgba(184, 92, 72, 0.1), transparent 50%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(42, 33, 24, 0.03) 0 12px,
+      transparent 12px 24px
+    );
+  text-align: center;
+}
+
+.project-placeholder span {
+  color: var(--accent);
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+}
+
+.project-placeholder strong {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.project-body {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 28px;
+}
+
+.project-category,
+.project-tech {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.project-desc {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,67 @@
+.portfolio-note {
+  padding-top: 0;
+}
+
+.portfolio-note-card {
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.portfolio-note-card .section-title {
+  max-width: 22ch;
+}
+
+.portfolio-note-lead {
+  margin: 16px 0 0;
+  max-width: 62ch;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.portfolio-note-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-note-projects li {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.portfolio-note-copy {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.portfolio-note-copy p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.portfolio-note-cta {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .portfolio-note-cta {
+    width: 100%;
+  }
+}

@@ -1,0 +1,124 @@
+.phone-frame {
+  width: min(100%, 280px);
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 36px;
+  background: linear-gradient(180deg, #1a1a24, #0d0d14);
+  box-shadow: 0 16px 50px rgba(42, 33, 24, 0.14);
+}
+
+.phone-frame--card {
+  width: min(100%, 240px);
+  padding: 9px;
+  border-radius: 30px;
+}
+
+.phone-notch {
+  width: 72px;
+  height: 7px;
+  margin: 2px auto 10px;
+  border-radius: 99px;
+  background: #2a2a36;
+}
+
+.phone-frame--card .phone-notch {
+  width: 58px;
+  height: 6px;
+  margin-bottom: 8px;
+}
+
+.phone-screen--shots {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.phone-screen--tone-cream {
+  background: #f3efe6;
+}
+
+.phone-screen--tone-rose {
+  background: #faf6f4;
+}
+
+.phone-screen--tone-warm {
+  background: #faf8f5;
+}
+
+.phone-frame--card .phone-screen--shots {
+  border-radius: 20px;
+}
+
+.phone-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.phone-screen--fit-contain .phone-shot {
+  object-fit: contain;
+  object-position: top center;
+}
+
+.phone-screen--fit-cover-top .phone-shot {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.phone-shot.is-active {
+  opacity: 1;
+}
+
+.phone-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.phone-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(22, 42, 32, 0.28);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.phone-dots span.is-active {
+  transform: scale(1.2);
+  background: #1b4332;
+}
+
+.phone-screen--tone-rose .phone-dots span {
+  background: rgba(122, 32, 40, 0.25);
+}
+
+.phone-screen--tone-rose .phone-dots span.is-active {
+  background: #a51d2d;
+}
+
+.phone-screen--tone-warm .phone-dots span {
+  background: rgba(180, 110, 50, 0.25);
+}
+
+.phone-screen--tone-warm .phone-dots span.is-active {
+  background: #d9863d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-shot {
+    transition: none;
+  }
+}
