@@ -1,5 +1,7 @@
 # Deploy — umed.aripovv portfolio
 
+**Netlify (тавсия):** [NETLIFY.md](./NETLIFY.md)
+
 ## 1. Тайёрӣ (ҳама ҷо якхела)
 
 ```bash

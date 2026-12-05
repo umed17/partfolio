@@ -1,6 +1,16 @@
 # umed.aripovv — портфолио
 
-Сайти портфолио барои web developer. **React + Vite**, CSS-и компонентӣ, забони асосӣ тоҷикӣ, дизайни light boutique.
+Сайти портфолио барои web developer. **React + Vite**, CSS-и компонентӣ, забони асосӣ тоҷикӣ.
+
+GitHub: **https://github.com/umed17/partfolio**
+
+## Deploy (асосӣ — Netlify)
+
+Қадамҳои пурра: **[NETLIFY.md](./NETLIFY.md)**
+
+1. [app.netlify.com](https://app.netlify.com) → **Sign up with GitHub**
+2. **Import** → `umed17/partfolio`
+3. **Deploy** (танзимот дар `netlify.toml` тайёр аст)
 
 ## Скриптҳо
 
@@ -11,46 +21,15 @@
 | Билд | `npm run build` |
 | Санҷиши прод | `npm run preview:host` |
 
-## Deploy
-
-### Vercel (асосӣ)
-
-Қадамҳои пурра: **[VERCEL.md](./VERCEL.md)**
-
-Лоиҳа тайёр аст: `vercel.json`, `framework: vite`, `dist/`, SPA rewrites, cache барои расмҳо.
-
-```bat
-cd /d "C:\Users\умед17\Desktop\партфолио._umed_it__"
-npx vercel login
-npx vercel --prod
-```
-
-*(дар CMD; агар лозим бошад `npm.cmd` истифода баред)*
-
-### Netlify (ихтиёрӣ)
-
-**[DEPLOY.md](./DEPLOY.md)** — drag & drop папкаи `dist`.
+*(дар CMD: `npm.cmd` агар PowerShell мушкил диҳад)*
 
 ## Маълумотро иваз кардан
 
-Ҳама дар **`src/data/site.js`**:
+Ҳама дар **`src/data/site.js`**
 
-- `profile` — ном, логотип
-- `meta` — сарлавҳа, description, `siteUrl` (пас аз deploy)
-- `hero`, `projects`, `portfolioNote`, `about`, `contact`
-- `marquee`, `header`
+Скриншотҳо: `public/images/hero|shohon|lavash/`
 
-Скриншотҳо:
+## Файлҳои deploy
 
-- `public/images/hero/` — hero
-- `public/images/shohon/` — Сихкабоби Шоҳон
-- `public/images/lavash/` — Лаваш Гайс
-
-## Сохтор
-
-```
-src/data/site.js       ← ҳамаи матнҳо
-src/components/
-public/images/
-dist/                  ← пас аз build (инро deploy кунед)
-```
+- `netlify.toml` — Netlify (асосӣ)
+- `vercel.json` — Vercel (ихтиёрӣ)
