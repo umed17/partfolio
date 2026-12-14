@@ -1,18 +1,21 @@
 import site from '../data/site'
 import { MailIcon, WhatsAppIcon } from './Icons'
+import { useLanguage } from '../i18n/AppProviders'
 import Reveal from './Reveal'
 import './Contact.css'
 
 function Contact() {
+  const { t } = useLanguage()
   const { contact } = site
+  const copy = t.contact
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="container">
         <Reveal className="contact-card">
-          <p className="section-kicker">Тамос</p>
-          <h2 id="contact-title">{contact.title}</h2>
-          <p>{contact.text}</p>
+          <p className="section-kicker">{copy.kicker}</p>
+          <h2 id="contact-title">{copy.title}</h2>
+          <p>{copy.text}</p>
 
           <div className="contact-actions">
             {contact.whatsapp?.url ? (
@@ -23,7 +26,7 @@ function Contact() {
                 rel="noreferrer"
               >
                 <WhatsAppIcon />
-                {contact.whatsapp.label}
+                {copy.whatsapp}
               </a>
             ) : null}
 

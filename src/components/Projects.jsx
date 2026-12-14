@@ -1,10 +1,12 @@
 import site, { screenshotSrc } from '../data/site'
+import { getProjectName } from '../i18n/translations'
+import { useLanguage } from '../i18n/AppProviders'
 import { ExternalIcon, GithubIcon } from './Icons'
 import PhoneMockup from './PhoneMockup'
 import Reveal from './Reveal'
 import './Projects.css'
 
-function ProjectMedia({ project, index }) {
+function ProjectMedia({ project, index, placeholder }) {
   if (project.screenshots?.length) {
     return (
       <div className="project-media project-media--phone">
@@ -25,32 +27,30 @@ function ProjectMedia({ project, index }) {
   return (
     <div className="project-media">
       {image ? (
-        <img src={image} alt={`Скриншоти ${project.name}`} />
+        <img src={image} alt="" />
       ) : (
         <div className="project-placeholder">
           <span>0{index + 1}</span>
-          <strong>{site.projects.screenshotPlaceholder}</strong>
+          <strong>{placeholder}</strong>
         </div>
       )}
     </div>
   )
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, copy }) {
   return (
     <Reveal as="article" className="project-card">
-      <ProjectMedia project={project} index={index} />
+      <ProjectMedia
+        project={project}
+        index={index}
+        placeholder={copy.screenshotPlaceholder}
+      />
 
       <div className="project-body">
-        <p className="project-category">{project.category}</p>
-        <h3>{project.name}</h3>
-        <p className="project-desc">{project.description}</p>
-
-        <ul className="tag-list">
-          {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        <p className="project-category">{copy.category}</p>
+        <h3>{copy.name}</h3>
+        <p className="project-desc">{copy.description}</p>
 
         {project.technologies?.length ? (
           <p className="project-tech">{project.technologies.join(' · ')}</p>
@@ -88,23 +88,37 @@ function ProjectCard({ project, index }) {
 }
 
 function Projects() {
+  const { locale, t } = useLanguage()
   const { projects } = site
+  const copy = t.projects
 
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
         <Reveal className="section-intro">
-          <p className="section-kicker">Портфолио</p>
+          <p className="section-kicker">{copy.kicker}</p>
           <h2 id="projects-title" className="section-title">
-            {projects.title}
+            {copy.title}
           </h2>
-          <p className="section-subtitle">{projects.subtitle}</p>
+          <p className="section-subtitle">{copy.subtitle}</p>
         </Reveal>
 
         <div className="project-list">
-          {projects.items.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
+          {projects.items.map((project, index) => {
+            const localized = copy.items[project.id]
+            return (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                copy={{
+                  ...localized,
+                  name: getProjectName(project.id, locale),
+                  screenshotPlaceholder: copy.screenshotPlaceholder,
+                }}
+              />
+            )
+          })}
         </div>
       </div>
     </section>

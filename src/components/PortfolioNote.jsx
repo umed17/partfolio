@@ -1,10 +1,14 @@
 import site from '../data/site'
+import { useDiscuss, useLanguage } from '../i18n/AppProviders'
+import { getProjectName } from '../i18n/translations'
 import Reveal from './Reveal'
 import './PortfolioNote.css'
 
 function PortfolioNote() {
-  const note = site.portfolioNote
-  if (!note) return null
+  const { locale, t } = useLanguage()
+  const { openDiscuss } = useDiscuss()
+  const note = t.portfolioNote
+  const names = site.projects.items.map((p) => getProjectName(p.id, locale))
 
   return (
     <section
@@ -20,7 +24,7 @@ function PortfolioNote() {
           <p className="portfolio-note-lead">{note.lead}</p>
 
           <ul className="portfolio-note-projects">
-            {note.projectNames.map((name) => (
+            {names.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>
@@ -31,11 +35,9 @@ function PortfolioNote() {
             ))}
           </div>
 
-          {note.cta?.href ? (
-            <a className="btn btn-primary portfolio-note-cta" href={note.cta.href}>
-              {note.cta.label}
-            </a>
-          ) : null}
+          <button type="button" className="btn btn-primary portfolio-note-cta" onClick={openDiscuss}>
+            {note.cta}
+          </button>
         </Reveal>
       </div>
     </section>

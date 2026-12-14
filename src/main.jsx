@@ -1,8 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import site from './data/site'
+import { translations } from './i18n/translations'
 import App from './App.jsx'
 import './index.css'
+
+function readLocale() {
+  try {
+    const saved = localStorage.getItem('portfolio-locale')
+    if (saved && translations[saved]) return saved
+  } catch {
+    /* ignore */
+  }
+  return site.meta.defaultLocale ?? 'tg'
+}
 
 function setMeta(attr, name, content) {
   if (!content) return
@@ -15,15 +26,16 @@ function setMeta(attr, name, content) {
   el.setAttribute('content', content)
 }
 
-document.documentElement.lang = site.meta.lang
-document.title = site.meta.title
+const initial = translations[readLocale()]
 
-setMeta('name', 'description', site.meta.description)
+document.documentElement.lang = readLocale() === 'en' ? 'en' : readLocale()
+document.title = initial.meta.title
+
+setMeta('name', 'description', initial.meta.description)
 setMeta('name', 'theme-color', '#f2eee9')
-setMeta('property', 'og:title', site.meta.title)
-setMeta('property', 'og:description', site.meta.description)
+setMeta('property', 'og:title', initial.meta.title)
+setMeta('property', 'og:description', initial.meta.description)
 setMeta('property', 'og:type', 'website')
-setMeta('property', 'og:locale', 'tg_TJ')
 setMeta('name', 'twitter:card', 'summary_large_image')
 
 if (site.meta.ogImage) {

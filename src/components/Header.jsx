@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import site from '../data/site'
+import { useDiscuss, useLanguage } from '../i18n/AppProviders'
 import { CloseIcon, MenuIcon } from './Icons'
+import LanguageSwitcher from './LanguageSwitcher'
 import './Header.css'
 
 function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { header, contact } = site
+  const { t } = useLanguage()
+  const { openDiscuss } = useDiscuss()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -22,33 +25,32 @@ function Header() {
 
   const close = () => setOpen(false)
 
+  const handleDiscuss = () => {
+    close()
+    openDiscuss()
+  }
+
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a className="logo" href="#top" onClick={close}>
-          {site.profile.logoText}
-        </a>
+        <div className="header-brand">
+          <a className="logo" href="#top" onClick={close}>
+            {site.profile.logoText}
+          </a>
+          <LanguageSwitcher />
+        </div>
 
         <div className="header-end">
-          <div className="header-meta">
-            {header?.location ? (
-              <span className="header-meta__line">{header.location}</span>
-            ) : null}
-            {header?.availability ? (
-              <span className="header-meta__line header-meta__status">
-                <span className="status-dot" aria-hidden="true" />
-                {header.availability}
-              </span>
-            ) : null}
-            {contact.whatsapp?.url ? (
-              <a className="header-meta__link" href={contact.whatsapp.url}>
-                WhatsApp
-              </a>
-            ) : null}
-          </div>
+          <button
+            type="button"
+            className="btn btn-discuss"
+            onClick={handleDiscuss}
+          >
+            {t.header.discuss}
+          </button>
 
-          <nav className="desktop-nav" aria-label="Асосии сайт">
-            {site.nav.map((item) => (
+          <nav className="desktop-nav" aria-label="Main">
+            {t.nav.map((item) => (
               <a key={item.id} className="nav-link" href={`#${item.id}`}>
                 {item.label}
               </a>
@@ -60,7 +62,7 @@ function Header() {
             type="button"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? 'Пӯшидани меню' : 'Кушодани меню'}
+            aria-label={open ? t.header.menuClose : t.header.menuOpen}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <CloseIcon /> : <MenuIcon />}
@@ -73,8 +75,8 @@ function Header() {
         className={`mobile-nav ${open ? 'is-open' : ''}`}
         hidden={!open}
       >
-        <nav className="mobile-nav-links" aria-label="Менюи мобилӣ">
-          {site.nav.map((item) => (
+        <nav className="mobile-nav-links" aria-label="Mobile">
+          {t.nav.map((item) => (
             <a
               key={item.id}
               className="mobile-link"
@@ -84,6 +86,9 @@ function Header() {
               {item.label}
             </a>
           ))}
+          <button type="button" className="mobile-link mobile-discuss" onClick={handleDiscuss}>
+            {t.header.discuss}
+          </button>
         </nav>
       </div>
     </header>

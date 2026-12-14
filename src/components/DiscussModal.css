@@ -1,0 +1,197 @@
+body.discuss-open {
+  overflow: hidden;
+}
+
+.discuss-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(42, 33, 24, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.discuss-modal {
+  width: min(100%, 420px);
+  max-height: min(92svh, 720px);
+  overflow: auto;
+  border-radius: 22px;
+  background: #e8f4f7;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.discuss-head {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 8px;
+}
+
+.discuss-progress {
+  display: flex;
+  gap: 4px;
+  grid-column: 1 / -1;
+}
+
+.discuss-progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(42, 33, 24, 0.12);
+}
+
+.discuss-progress span.is-on {
+  background: var(--accent);
+}
+
+.discuss-step {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  grid-column: 1;
+}
+
+.discuss-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  grid-column: 3;
+}
+
+.discuss-body {
+  padding: 8px 16px 20px;
+}
+
+.discuss-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.discuss-muted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: normal;
+}
+
+.discuss-intro {
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+.discuss-options,
+.discuss-channels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.discuss-channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.discuss-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(42, 33, 24, 0.15);
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.7);
+  text-align: left;
+}
+
+.discuss-option strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.discuss-option small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.discuss-option.is-selected {
+  background: var(--text);
+  color: var(--surface);
+  border-color: var(--text);
+}
+
+.discuss-option.is-selected small {
+  color: rgba(255, 253, 249, 0.75);
+}
+
+.discuss-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  flex-shrink: 0;
+}
+
+.discuss-option.is-selected .discuss-radio {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 4px var(--text);
+}
+
+.discuss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.discuss-field input,
+.discuss-field textarea {
+  padding: 12px 14px;
+  border: 1px solid rgba(42, 33, 24, 0.2);
+  border-radius: 12px;
+  background: var(--surface);
+  resize: vertical;
+}
+
+.discuss-field-label {
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+.discuss-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.discuss-back {
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .discuss-backdrop {
+    align-items: center;
+  }
+}

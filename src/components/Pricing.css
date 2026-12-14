@@ -1,0 +1,81 @@
+.pricing-card {
+  padding: 28px 22px;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--text);
+  color: #f7f2ea;
+}
+
+.pricing-card .section-kicker {
+  color: rgba(247, 242, 234, 0.65);
+}
+
+.pricing-title {
+  color: #fff;
+  max-width: 14ch;
+}
+
+.pricing-hint {
+  margin: 8px 0 0;
+  color: rgba(247, 242, 234, 0.7);
+  font-size: 0.9rem;
+}
+
+.pricing-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.pricing-list > li + li {
+  border-top: 1px solid rgba(247, 242, 234, 0.12);
+}
+
+.pricing-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.pricing-row__label {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  -webkit-text-stroke: 1px rgba(247, 242, 234, 0.85);
+  color: transparent;
+}
+
+.pricing-row.is-active .pricing-row__label {
+  -webkit-text-stroke: 0;
+  color: #b8dff0;
+}
+
+.pricing-row__price {
+  font-size: 1rem;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+.pricing-note {
+  margin: -4px 0 12px;
+  color: rgba(247, 242, 234, 0.75);
+  font-size: 0.9rem;
+}
+
+.pricing-cta {
+  width: 100%;
+  margin-bottom: 8px;
+  background: #b8dff0;
+  color: var(--text);
+}
+
+.pricing-cta:hover {
+  filter: brightness(1.03);
+}

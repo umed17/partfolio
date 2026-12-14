@@ -1,8 +1,9 @@
-import site from '../data/site'
+import { useLanguage } from '../i18n/AppProviders'
 import './Marquee.css'
 
 function Marquee() {
-  const items = site.marquee?.items ?? []
+  const { t } = useLanguage()
+  const items = t.marquee ?? []
   if (items.length === 0) return null
 
   const line = items.join(' * ')
