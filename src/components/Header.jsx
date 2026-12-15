@@ -33,14 +33,12 @@ function Header() {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <div className="header-brand">
-          <a className="logo" href="#top" onClick={close}>
-            {site.profile.logoText}
-          </a>
-          <LanguageSwitcher />
-        </div>
+        <a className="logo" href="#top" onClick={close}>
+          {site.profile.logoText}
+        </a>
 
         <div className="header-end">
+          <LanguageSwitcher className="header-lang" />
           <button
             type="button"
             className="btn btn-discuss"
