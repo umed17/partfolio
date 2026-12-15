@@ -2,7 +2,6 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Pricing from './components/Pricing'
-import PortfolioNote from './components/PortfolioNote'
 import About from './components/About'
 import Contact from './components/Contact'
 import Marquee from './components/Marquee'
@@ -27,7 +26,6 @@ function AppContent() {
           <Hero />
           <Projects />
           <Pricing />
-          <PortfolioNote />
           <About />
           <Contact />
         </main>

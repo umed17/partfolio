@@ -25,16 +25,6 @@ function About() {
             <h2 id="about-title" className="about-headline">
               {about.text}
             </h2>
-            <p className="about-tagline">{about.title}</p>
-
-            <h3 className="skills-title">{about.skillsTitle}</h3>
-            <ul className="skills">
-              {about.skills.map((skill) => (
-                <li key={skill} className="skill-chip">
-                  {skill}
-                </li>
-              ))}
-            </ul>
           </Reveal>
 
           <Reveal className="about-photo about-photo--bottom">
